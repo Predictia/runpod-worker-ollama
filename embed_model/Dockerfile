@@ -1,7 +1,7 @@
 ARG OLLAMA_VERSION=0.13.5
 FROM svenbrnn/runpod-ollama:$OLLAMA_VERSION
 
-ARG MODEL_NAMES
+ARG MODEL_NAMES=qwen3-embedding:4b
 ENV MODEL_NAMES=$MODEL_NAMES
 ADD preload_model.sh /preload_model.sh
 RUN apt-get update && apt-get install bash
