@@ -1,4 +1,5 @@
-FROM svenbrnn/runpod-ollama:0.5.7
+ARG OLLAMA_VERSION=0.13.5
+FROM svenbrnn/runpod-ollama:$OLLAMA_VERSION
 
 ARG MODEL_NAMES
 ENV MODEL_NAMES=$MODEL_NAMES
@@ -7,5 +8,5 @@ RUN apt-get update && apt-get install bash
 RUN chmod +x /preload_model.sh && /preload_model.sh
 
 # Copy the model to the volume
-FROM svenbrnn/runpod-ollama:0.5.7
+FROM svenbrnn/runpod-ollama:$OLLAMA_VERSION
 COPY --from=0 /runpod-volume /runpod-volume
